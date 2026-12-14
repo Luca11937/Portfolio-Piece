@@ -1,8 +1,9 @@
 // Array to store search history
 const searchHistory = [];
 
-// Class representing a Pokemon
+// Class
 class Pokemon {
+    //Constructor
     constructor(name, height, weight, image) {
         this.name = name;
         this.height = height;
@@ -21,8 +22,9 @@ class Pokemon {
     }
 }
 
-// Function with parameter and return value
+// Function with parameter 
 function formatPokemonName(name) {
+    //return value
     return name.toLowerCase().trim();
 }
 
@@ -44,25 +46,25 @@ async function loadPokemon(name) {
             `https://pokeapi.co/api/v2/pokemon/${name}`
         );
 
-        const data = await response.json();
-
+const data = await response.json();
+ 
         const pokemon = new Pokemon(
             data.name,
             data.height,
             data.weight,
             data.sprites.front_default
         );
-
+ 
         // Push into array
         searchHistory.push(pokemon.name);
-
+ 
         // Iteration
         let historyText = "";
-
+ 
         for (let i = 0; i < searchHistory.length; i++) {
             historyText += searchHistory[i] + "<br>";
         }
-
+ 
         document.getElementById("result").innerHTML =
             pokemon.getInfo() +
             "<h3>Search History</h3>" +
